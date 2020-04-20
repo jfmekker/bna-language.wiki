@@ -72,7 +72,7 @@ Tokens are parsed into statements based on a set of valid arrangements. Below ar
 * `RANDOM [VARIABLE] MAX [VARIABLE/LITERAL]`
   * Set a variable to a random integer with a maximum value (inclusive).
 * `TEST [VARIABLE/LITERAL] [>/</=] [VARIABLE/LITERAL]`
-  * Set the variable 'success' to 1 if the following condition holds, 0 otherwise.
+  * Set the variable `success` to 1 if the following condition holds, 0 otherwise.
 
 ### Misc
 * `PRINT [VARIABLE/LITERAL]`
