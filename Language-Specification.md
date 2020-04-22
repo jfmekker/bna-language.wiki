@@ -41,6 +41,11 @@ BNA code is tokenized by whitespace, and compared to keywords and other special 
 * WAIT
 * WITH
 * XOR
+* NEGATE
+* RAISE
+* MOD
+* LOG
+* ROUND
 
 # Statements
 
@@ -54,7 +59,7 @@ Tokens are parsed into statements based on a set of valid arrangements. Below ar
 
 ### Variable Modification
 * `SET [VARIABLE] TO [VARIABLE/LITERAL]`
-  * Declare a variable to a value. Sets a variable to the new value if already declared.
+  * Declare a variable with a value. Sets a variable to the new value if already declared.
 * `ADD [VARIABLE/LITERAL] TO [VARIABLE]`
   * Add a value to a variable. Variable will be equal to itself plus the given value.
 * `SUBTRACT [VARIABLE/LITERAL] FROM [VARIABLE]`
@@ -73,6 +78,14 @@ Tokens are parsed into statements based on a set of valid arrangements. Below ar
   * Set a variable to a random integer with a maximum value (inclusive).
 * `TEST [VARIABLE/LITERAL] [>/</=] [VARIABLE/LITERAL]`
   * Set the variable `success` to 1 if the following condition holds, 0 otherwise.
+* `RAISE [VARIABLE] TO [VARIABLE/LITERAL]`
+  * Raise a variable to the power of a value.
+* `MOD [VARIABLE/LITERAL] OF [VARIABLE]`
+  * Take the modulus of a variable with respect to a variable.
+* `LOG [VARIABLE/LITERAL] OF [VARIABLE]`
+  * Take the logarithm of a variable with a base of a value.
+* `ROUND [VARIABLE]`
+  * Round a variable to the nearest integer.
 
 ### Misc
 * `PRINT [VARIABLE/LITERAL]`
