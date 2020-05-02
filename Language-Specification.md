@@ -14,6 +14,7 @@ BNA code is tokenized by whitespace, and compared to keywords and other special 
 * KEYWORD
   * Alphanumeric identifier that matches a set of keywords. Not case sensitive.
 * SYMBOL
+  * Special characters not allowed variables or literals.
 
 ### Symbols:
 * `\0` NULL
