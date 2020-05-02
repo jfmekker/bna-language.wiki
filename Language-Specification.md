@@ -1,26 +1,32 @@
 # Tokens
 
-BNA code is tokenized by whitespace, and compared to keywords and other special characters. Keywords are not case-sensitive, but will be depicted in all uppercase for consistency. Below is a list of all Token types.
+BNA code is tokenized by whitespace, and compared to keywords and other special characters. Keywords are not case-sensitive, but since the compiler converts all input to uppercase, they will be depicted in all uppercase for consistency. Below is a list of all Token types.
 
 ### Types:
 * UNKNOWN
   * Default type, throws errors later in compilation if not identified.
 * VARIABLE
-  * Alphanumeric (starting with a letter) identifier that does not match a keyword.
+  * Alphanumeric and underscore (starting with a letter or underscore) identifier that does not match a keyword.
 * LITERAL
   * Numeric value (e.g. 1, 15.6, -4).
+* STRING
+  * A set of characters surrounded in double quotes ('"').
+* KEYWORD
+  * Alphanumeric identifier that matches a set of keywords. Not case sensitive.
+* SYMBOL
 
-### Characters:
-* LABEL_END
-  * ':'
-* GREATER_THAN
-  * '>'
-* LESS_THAN
-  * '<'
-* EQUAL
-  * '='
+### Symbols:
+* `\0` NULL
+* `#`  COMMENT
+* `>`  GREATER_THAN
+* `<`  LESS_THAN
+* `=`  EQUAL
+* `^`  LABEL_START
+* `:`  LABEL_END
+* `\n` LINE_END
 
 ### Keywords:
+* _
 * ADD
 * AND
 * BY
@@ -52,12 +58,12 @@ BNA code is tokenized by whitespace, and compared to keywords and other special 
 Tokens are parsed into statements based on a set of valid arrangements. Below are all valid statements in the current BNA specification.
 
 ### Non-operations
-* `[VARIABLE]:`
+* `^[VARIABLE]:`
   * Creates a label.
 * `# comment`
   * Regard the rest of the line as a comment
 
-### Variable Modification
+### Arithmetic operations
 * `SET [VARIABLE] TO [VARIABLE/LITERAL]`
   * Declare a variable with a value. Sets a variable to the new value if already declared.
 * `ADD [VARIABLE/LITERAL] TO [VARIABLE]`
