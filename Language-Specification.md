@@ -65,7 +65,7 @@ Tokens are parsed into statements based on a set of valid arrangements. Below ar
   * Regard the rest of the line as a comment
 
 ### Arithmetic operations
-* `SET [VARIABLE] TO [VARIABLE/LITERAL]`
+* `SET [VARIABLE] TO [VARIABLE/LITERAL/STRING]`
   * Declare a variable with a value. Sets a variable to the new value if already declared.
 * `ADD [VARIABLE/LITERAL] TO [VARIABLE]`
   * Add a value to a variable. Variable will be equal to itself plus the given value.
@@ -83,8 +83,9 @@ Tokens are parsed into statements based on a set of valid arrangements. Below ar
   * Bitwise XOR a variable with a value.
 * `RANDOM [VARIABLE] MAX [VARIABLE/LITERAL]`
   * Set a variable to a random integer with a maximum value (inclusive).
-* `TEST [VARIABLE/LITERAL] [>/</=] [VARIABLE/LITERAL]`
+* `TEST [VARIABLE] [>/</=] [VARIABLE/LITERAL/STRING]`
   * Set the variable `success` to 1 if the following condition holds, 0 otherwise.
+  * String comparison can only do equality check.
 * `RAISE [VARIABLE] TO [VARIABLE/LITERAL]`
   * Raise a variable to the power of a value.
 * `MOD [VARIABLE/LITERAL] OF [VARIABLE]`
@@ -95,7 +96,7 @@ Tokens are parsed into statements based on a set of valid arrangements. Below ar
   * Round a variable to the nearest integer.
 
 ### Misc
-* `PRINT [VARIABLE/LITERAL]`
+* `PRINT [VARIABLE/LITERAL/STRING]`
   * Print a value.
 * `WAIT [VARIABLE/LITERAL]`
   * Wait a given number of seconds.
